@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Little Scientist Quest</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&family=Noto+Sans+SC:wght@500;700;900&display=swap">
+
+
+
 <style>
 /* Layout: one game column; a wooden HUD on top, the battlefield, then a parchment question board.
    Single deliberate look (a sunny Tiny Swords kingdom), so colours are set explicitly for every theme. */
@@ -6104,7 +6104,7 @@ window.LSQ_HEALTH = {
       done: "Done", read: "🎤 Read aloud", stop: "■ I'm done", listen: "🔊 Read to me", listenStop: "■ Stop", page: (a, b) => `Page ${a} of ${b}`, next: "Next page →",
       finish: "✓ Finish reading", noMic: "No microphone here: tap 🔊 Read to me and read aloud together with it. The fill-in unlocks when the reading ends.", keepRead: p => `Keep going! Read the whole paragraph aloud (${p}% so far). The fill-in unlocks when you finish.`, readFirst: "🔒 Read this paragraph aloud first: the fill-in unlocks when you finish.", gradeT: "Reading grade", grades: [["A+", "Perfect reading!"], ["A", "Excellent reading!"], ["B", "Good reading!"], ["C", "You finished! Try to read every word clearly."]], alongDone: "✓ Read along finished (no microphone, so no grade).", iread: "✓ I read this page", score: "Reading score", back: "← Back",
       hp: "Hero HP", hint: h => `Hint: it starts with “${h}”`, check: "Check", full: "Full health! Stage 3 is unlocked.", toBattle: "⚔️ Go to the battle", keys: "Keywords",
-      tryAgain: "Not quite, try again!", typeHere: "type the word", fillQ: "Fill in the missing word", ok: "OK", answer: a => `The answer is “${a}”.`, skipMic: "Read along without the microphone",
+      tryAgain: "Not quite, try again!", typeHere: "type the word(s)", fillQ: "Fill in the missing words or phrase", ok: "OK", answer: a => `The answer is “${a}”.`, yourAns: "Your answer", rightAns: "Correct answer", skipMic: "Read along without the microphone",
       good: ["Great reading!", "Well done!", "Super!"], s1tip: "Highlighted words are the keywords: you will need them in stage 2!",
       s12: "Stages 1 + 2 · Read, then fill in", s12d: "Read a paragraph aloud, then type its technical words. Paragraph by paragraph, until your hero's HP is full.",
       progress: (a, b) => `Paragraph ${a} of ${b}`, cont: "Continue", toFill: "✍️ Fill in the keywords →", prevPara: "← Previous paragraph", prevPage: "← Previous page (see the spelling)",
@@ -6115,7 +6115,7 @@ window.LSQ_HEALTH = {
       done: "已完成", read: "🎤 大声朗读", stop: "■ 读完了", listen: "🔊 读给我听", listenStop: "■ 停止", page: (a, b) => `第 ${a} 页，共 ${b} 页`, next: "下一页 →",
       finish: "✓ 读完全文", noMic: "这里不能用麦克风：点 🔊 读给我听，跟着一起大声读。读完以后才能填空。", keepRead: p => `继续加油！把整段大声读完（现在读了 ${p}%）。读完才能填空。`, readFirst: "🔒 先把这一段大声读完，读完才能填空。", gradeT: "朗读评分", grades: [["优+", "读得完美！"], ["优", "读得非常好！"], ["良", "读得不错！"], ["及格", "读完了！下次每个字都读清楚。"]], alongDone: "✓ 跟读完成（没有麦克风，所以不评分）。", iread: "✓ 这一页我读了", score: "朗读得分", back: "← 返回",
       hp: "英雄血量", hint: h => `提示：第一个字是“${h}”`, check: "检查", full: "血量加满了！第三关解锁了。", toBattle: "⚔️ 进入战斗", keys: "关键词",
-      tryAgain: "还不对，再试一次！", typeHere: "打出这个词", fillQ: "填出缺少的词", ok: "确定", answer: a => `答案是“${a}”。`, skipMic: "不用麦克风，跟读",
+      tryAgain: "还不对，再试一次！", typeHere: "打出缺少的词语", fillQ: "填出缺少的词语或短语", ok: "确定", answer: a => `答案是“${a}”。`, yourAns: "你的答案", rightAns: "正确答案", skipMic: "不用麦克风，跟读",
       good: ["读得真好！", "做得好！", "太棒了！"], s1tip: "亮色的是关键词，第二关会用到它们！",
       s12: "第一关 + 第二关 · 先读再填", s12d: "大声读一段，再打出这一段的专业术语。一段一段来，直到英雄血量加满。",
       progress: (a, b) => `第 ${a} 段，共 ${b} 段`, cont: "继续", toFill: "✍️ 去填关键词 →", prevPara: "← 上一段", prevPage: "← 上一页（看看怎么写）",
@@ -6385,11 +6385,26 @@ window.LSQ_HEALTH = {
       <div class="row"><input autocomplete="off" autocapitalize="off" spellcheck="false" lang="${lg === "zh" ? "zh" : "en"}" placeholder="${tr(lg, "typeHere")}"><button class="qs-btn" type="button">${tr(lg, "ok")}</button></div><div class="msg${opt.note ? " no" : ""}">${opt.note ? esc(opt.note) : ""}</div></div>`;
     const inp = box.querySelector("input"), btn = box.querySelector("button"), msg = box.querySelector(".msg"); let done = false;
     const go = () => { if (done || !inp.value.trim()) return; done = true; const ok = match(inp.value, item.alts, lg); inp.disabled = btn.disabled = true;
-      inp.style.borderColor = ok ? "#2f9e6b" : "#d9483b"; if (!ok && reveal) { msg.className = "msg no"; msg.textContent = tr(lg, "answer", item.k); } cb(ok, inp.value); };
+      inp.style.borderColor = ok ? "#2f9e6b" : "#d9483b"; if (!ok && reveal) { msg.className = "msg"; msg.innerHTML = compareHTML(inp.value, item.k, lg); } cb(ok, inp.value); };
     btn.onclick = go; inp.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } }); setTimeout(() => inp.focus(), 60);
     return { input: inp };
   }
-  window.QS = { tr, has: id => !!A()[id], state: get, open, read, fill, fills, fillUI, match, close, T, sentence: item => item.s.replace("____", item.k), _align: align };
+  // a wrong typed answer next to the right one; differences highlighted (red = wrong/extra in the student's answer, green = what was missing)
+  function compareHTML(typed, right, lg) {
+    const tok = x => lg === "zh" ? [...String(x).replace(/\s+/g, "")] : String(x).trim().split(/\s+/);
+    const key = w => w.toLowerCase().replace(/[.,!?;:'"“”‘’()]/g, "");
+    const a = tok(typed), b = tok(right), m = a.length, n = b.length, L = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) L[i][j] = key(a[i]) === key(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const inA = new Array(m).fill(false), inB = new Array(n).fill(false);
+    for (let i = 0, j = 0; i < m && j < n;) { if (key(a[i]) === key(b[j])) { inA[i] = inB[j] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+    const sep = lg === "zh" ? "" : " ";
+    const A_ = a.map((w, i) => inA[i] ? esc(w) : `<span style="color:#d9483b;text-decoration:line-through;text-decoration-thickness:2px">${esc(w)}</span>`).join(sep);
+    const B_ = b.map((w, j) => inB[j] ? esc(w) : `<span style="color:#1f8a5b;text-decoration:underline;text-decoration-thickness:2px">${esc(w)}</span>`).join(sep);
+    return `<div class="qs-cmp" style="display:grid;gap:4px;font-weight:700;text-align:left">
+      <div>❌ ${tr(lg, "yourAns")}${lg === "zh" ? "：" : ": "}<span style="font-size:1.1em">${A_}</span></div>
+      <div>✅ ${tr(lg, "rightAns")}${lg === "zh" ? "：" : ": "}<span style="font-size:1.1em">${B_}</span></div></div>`;
+  }
+  window.QS = { tr, has: id => !!A()[id], state: get, open, read, fill, fills, fillUI, compareHTML, match, close, T, sentence: item => item.s.replace("____", item.k), _align: align };
 })();
 
 // Little Scientist Quest · Level 1 (FOOD PYRAMID, Dr. Binocs). Every paragraph has a technical keyword [[…]].
